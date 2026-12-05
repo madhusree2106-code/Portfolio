@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-obsidian: #050505;
+    --bg-elevated: #0b0b0e;
+    --crimson: #dc143c;
+    --neon-red: #ff1e38;
+    --border-hairline: rgba(255, 30, 56, 0.16);
+    --font-display: "Archivo", sans-serif;
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  html {
+    background-color: #050505;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #050505;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom subtle crimson scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 20, 60, 0.45);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1e38;
+}
+
+/* Marquee divider animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+/* Orbit ring rotations */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-cw {
+  animation: orbit-cw 22s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-ccw 30s linear infinite;
+}
+
+@keyframes pulse-crimson {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-crimson {
+  animation: pulse-crimson 6s ease-in-out infinite;
+}
+
+/* Perspective grid drift */
+@keyframes grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 64px;
+  }
+}
+
+.perspective-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(255, 30, 56, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 30, 56, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(650px) rotateX(68deg);
+  transform-origin: center bottom;
+  animation: grid-drift 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-pulse-crimson,
+  .perspective-grid-floor {
+    animation: none !important;
+  }
+}
