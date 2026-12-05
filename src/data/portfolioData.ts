@@ -79,7 +79,7 @@ export const PORTFOLIO_OWNER = {
   role: 'Java Developer & Web Developer',
   headlineSummary:
     'Computer Science & Engineering undergraduate crafting structured Java backends, algorithmic problem-solving foundations, and responsive modern web interfaces.',
-  portraitSrc: '/assets/aistudio/madhu_image_portfolio_25d375c7.jpeg',
+  portraitSrc: './assets/aistudio/madhu_image_portfolio_25d375c7.jpeg',
   aboutParagraphs: [
     'I am Madhusree S, a B.E. Computer Science and Engineering student at V.S.B. College of Engineering Technical Campus with a deep focus on Core Java, object-oriented architecture, and modern frontend web development.',
     'From practicing data structures and algorithms daily to shipping responsive web applications and virtual simulation platforms, I enjoy turning clear engineering principles into clean, high-impact digital experiences.',
@@ -348,7 +348,7 @@ export const INTERNSHIPS: InternshipEntry[] = [
     summary:
       'Completed the 1 Month AICTE & ICAC Approved internship program as a Python Developer Intern at Codec Technologies Pvt. Ltd.',
     certificateId: 'E19E86-0116588288923',
-    customCertificateImage: '/assets/aistudio/codec_certificate_216d1ba1.jpeg',
+    customCertificateImage: './assets/aistudio/codec_certificate_216d1ba1.jpeg',
   },
   {
     id: 'cbava',
@@ -358,7 +358,7 @@ export const INTERNSHIPS: InternshipEntry[] = [
     summary:
       'Successfully completed the 30 Day Java Course provided by C-BAVAN alongside foundational Java and Python programming practice.',
     certificateId: 'CBAVAN-25-07-2025',
-    customCertificateImage: '/assets/aistudio/cbava_388ad417.jpeg',
+    customCertificateImage: './assets/aistudio/cbava_388ad417.jpeg',
   },
 ];
 
